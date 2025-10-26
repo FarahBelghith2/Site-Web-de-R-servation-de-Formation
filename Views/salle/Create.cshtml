@@ -1,0 +1,25 @@
+﻿@model csWorkshop4.Models.Salle
+
+@{
+    ViewData["Title"] = "Ajouter une salle";
+}
+
+<h1>Ajouter une salle</h1>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="Nom" class="control-label"></label>
+        <input asp-for="Nom" class="form-control" />
+        <span asp-validation-for="Nom" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Capacite" class="control-label"></label>
+        <input asp-for="Capacite" class="form-control" />
+        <span asp-validation-for="Capacite" class="text-danger"></span>
+    </div>
+
+    <input type="submit" value="Enregistrer" class="btn btn-primary" />
+</form>
+<a asp-action="Index">Retour à la liste</a>
+

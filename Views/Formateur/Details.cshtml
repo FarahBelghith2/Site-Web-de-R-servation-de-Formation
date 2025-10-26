@@ -1,0 +1,22 @@
+﻿@model csWorkshop4.Models.Formateur
+
+@{
+    ViewData["Title"] = "Détails Formateur";
+}
+
+<h1>Détails Formateur</h1>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Nom</dt>
+        <dd class="col-sm-10">@Model.Nom</dd>
+
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.Email</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-warning">Modifier</a> |
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>

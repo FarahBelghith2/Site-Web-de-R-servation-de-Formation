@@ -1,0 +1,55 @@
+﻿@model csWorkshop4.Models.Etudiant
+
+@{
+    ViewData["Title"] = "Supprimer";
+}
+
+<h1>Supprimer</h1>
+
+<h3>Es-tu sûr(e) de vouloir supprimer cet étudiant ?</h3>
+<div>
+    <h4>Étudiant</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NomComplet)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.NomComplet)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Telephone)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Telephone)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.DateNaissance)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DateNaissance)
+        </dd>
+
+        <dt class="col-sm-2">
+            Formation
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Formation.Nom)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" /> |
+        <a asp-action="Index">Retour à la liste</a>
+    </form>
+</div>

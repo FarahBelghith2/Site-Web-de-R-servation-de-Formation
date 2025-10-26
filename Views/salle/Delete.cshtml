@@ -1,0 +1,25 @@
+﻿@model csWorkshop4.Models.Salle
+
+@{
+    ViewData["Title"] = "Supprimer";
+}
+
+<h1>Supprimer la salle</h1>
+
+<h3>Es-tu sûr(e) de vouloir supprimer cette salle ?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Nom</dt>
+        <dd class="col-sm-10">@Model.Nom</dd>
+
+        <dt class="col-sm-2">Capacité</dt>
+        <dd class="col-sm-10">@Model.Capacite</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" /> |
+        <a asp-action="Index">Retour à la liste</a>
+    </form>
+</div>

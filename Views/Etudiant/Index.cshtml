@@ -1,0 +1,60 @@
+﻿@model IEnumerable<csWorkshop4.Models.Etudiant>
+
+@{
+    ViewData["Title"] = "Liste des étudiants";
+}
+
+<h1>Liste des étudiants</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Ajouter un étudiant</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.First().NomComplet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().Telephone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().DateNaissance)
+            </th>
+            <th>
+                Formation
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.NomComplet)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.Telephone)</td>
+                <td>@Html.DisplayFor(modelItem => item.DateNaissance)</td>
+
+                <td>@item.Formation?.Nom</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ID">Modifier</a> |
+                    <a asp-action="Details" asp-route-id="@item.ID">Détails</a> |
+                    <a asp-action="Delete" asp-route-id="@item.ID">Supprimer</a>
+
+                    @if (item.FormationID != null)
+                    {
+                        @: |
+                        <form asp-action="Desinscrire" asp-route-id="@item.ID" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-warning">Désinscrire</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

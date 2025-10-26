@@ -1,0 +1,18 @@
+﻿@model csWorkshop4.Models.Formateur
+
+@{
+    ViewData["Title"] = "Supprimer un formateur";
+}
+
+<h1>Supprimer</h1>
+<h3>Es-tu sûr(e) de vouloir supprimer ce formateur ?</h3>
+
+<div>
+    <h4>@Model.Nom</h4>
+    <hr />
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>

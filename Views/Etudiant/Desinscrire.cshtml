@@ -1,0 +1,15 @@
+﻿@model csWorkshop4.Models.Etudiant
+
+@{
+    ViewData["Title"] = "Désinscription";
+}
+
+<h1>Désinscription</h1>
+
+<p>Voulez-vous vraiment désinscrire <strong>@Model.NomComplet</strong> de la formation <strong>@Model.Formation?.Nom</strong> ?</p>
+
+<form asp-action="Desinscrire">
+    <input type="hidden" asp-for="ID" />
+    <button type="submit" class="btn btn-danger">Confirmer la désinscription</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

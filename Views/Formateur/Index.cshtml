@@ -1,0 +1,32 @@
+﻿@model IEnumerable<csWorkshop4.Models.Formateur>
+@{
+    ViewData["Title"] = "Liste des formateurs";
+}
+
+
+<h1>Liste des formateurs</h1>
+<p><a asp-action="Create" class="btn btn-primary">Ajouter</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.Nom</td>
+                <td>@f.Email</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@f.ID">Modifier</a> |
+                    <a asp-action="Details" asp-route-id="@f.ID">Détails</a> |
+                    <a asp-action="Delete" asp-route-id="@f.ID">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
